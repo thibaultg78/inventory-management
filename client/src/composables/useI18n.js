@@ -48,6 +48,17 @@ export function useI18n() {
       return replacePlaceholders(value, params)
     }
 
+    // Leaf key missing in the current locale: fall back to English
+    if (currentLocale.value !== 'en') {
+      let fallback = translations.en
+      for (const fk of keys) {
+        fallback = fallback && typeof fallback === 'object' ? fallback[fk] : undefined
+      }
+      if (typeof fallback === 'string') {
+        return replacePlaceholders(fallback, params)
+      }
+    }
+
     return key
   }
 
